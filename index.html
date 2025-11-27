@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Meesho - Vape Product Sale</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f9e6f2;
+            color: #2e2e2e;
+            margin: 0;
+            padding: 20px;
+        }
+        header {
+            background: linear-gradient(135deg, #ff5722, #ff8a65);
+            color: white;
+            padding: 1rem 2rem;
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+        }
+        .product-container {
+            display: flex;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 1.5rem auto;
+            gap: 2rem;
+            align-items: flex-start;
+        }
+
+        /* Product image card with fixed size image */
+        .product-card {
+            flex: 0 0 250px;       /* fixed column width */
+            max-width: 250px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 16px rgba(255, 87, 34, 0.25);
+            border: 3px solid #ff8a65;
+            background: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+        }
+        .product-card img {
+            display: block;
+            width: 220px;         /* fixed width */
+            height: 220px;        /* fixed height */
+            object-fit: cover;    /* crop while keeping aspect */
+            border-radius: 12px;
+        }
+
+        .product-details {
+            flex: 1 1 0;
+            min-width: 260px;
+            padding: 2rem;
+            background: #fff9e6;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(255, 138, 101, 0.2);
+        }
+        .product-details h2 {
+            color: #ff5722;
+            font-size: 2.3rem;
+            margin-bottom: 0.5rem;
+        }
+        .product-details p {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+        .price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #ff5722;
+            margin-bottom: 1.2rem;
+        }
+        .rating {
+            font-size: 1.5rem;
+            color: #ff9800;
+            margin-bottom: 1.5rem;
+        }
+        .rating > span {
+            vertical-align: middle;
+            font-weight: 700;
+            color: #333;
+            margin-left: 0.6rem;
+            font-size: 1.1rem;
+        }
+        .btn {
+            background: linear-gradient(135deg, #ff5722, #ff8a65);
+            border: none;
+            color: white;
+            padding: 16px 48px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            margin-bottom: 1.5rem;
+            user-select: none;
+            width: fit-content;
+        }
+        .btn:hover, .btn:focus {
+            background: linear-gradient(135deg, #ff8a65, #ff5722);
+            outline: none;
+        }
+        .reviews {
+            background: #e6f7ff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(255,87,34,0.2);
+            padding: 1rem 1.5rem;
+        }
+        .review {
+            margin-bottom: 1.1rem;
+        }
+        .review strong {
+            color: #226152;
+            font-size: 1.05rem;
+        }
+        .review p {
+            margin: 0;
+            color: #555;
+            font-size: 0.98rem;
+        }
+
+        /* Panels */
+        .panel {
+            background: #d2efe8;
+            border: 2px solid #42bc9e;
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 2rem auto;
+            max-width: 450px;
+            box-shadow: 0 10px 24px rgba(66, 188, 158, 0.25);
+            display: none;
+        }
+        .panel.active {
+            display: block;
+        }
+        label {
+            font-weight: 600;
+            display: block;
+            margin: 1rem 0 0.5rem;
+            font-size: 1.05rem;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #42bc9e;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+        input:focus, textarea:focus {
+            border-color: #2d8c72;
+            outline: none;
+            box-shadow: 0 0 8px rgba(45, 140, 114, 0.5);
+        }
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        /* Fixed-size QR image */
+        .qr-image {
+            margin-top: 1.5rem;
+            width: 220px;        /* fixed width */
+            height: 220px;       /* fixed height */
+            object-fit: contain; /* keep full QR visible */
+            border-radius: 12px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            background: #f9e6f2;
+        }
+
+        @media (max-width: 900px) {
+            .product-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .product-details {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>Meesho</header>
+
+    <!-- Product section -->
+    <div class="product-container" role="main">
+        <div class="product-card">
+            <img src="https://i.postimg.cc/qMVGyMsf/Cherry-Pomegranate-Cranberry-3190897958.webp"
+                 alt="Cherry Pomegranate Cranberry Vape Device">
+        </div>
+
+        <div class="product-details">
+            <h2>Vape Device</h2>
+            <p>High-quality vape with long-lasting battery and smooth flavor.</p>
+            <p class="price">₹1,499</p>
+            <div class="rating">
+                &#9733;&#9733;&#9733;&#9733;&#189;
+                <span>4.5 (425 reviews)</span>
+            </div>
+            <button class="btn" id="buyBtn" aria-controls="addressPanel" aria-expanded="false">
+                Buy Now
+            </button>
+
+            <section class="reviews" aria-label="Customer reviews">
+                <article class="review">
+                    <strong>Great device, smooth vaping experience!</strong>
+                    <p>— Rajesh K., 5 stars</p>
+                </article>
+                <article class="review">
+                    <strong>Excellent value for money. Highly recommended.</strong>
+                    <p>— Priya M., 5 stars</p>
+                </article>
+                <article class="review">
+                    <strong>Good battery life and easy to use.</strong>
+                    <p>— Arjun S., 4 stars</p>
+                </article>
+            </section>
+        </div>
+    </div>
+
+    <!-- Address Panel -->
+    <section class="panel" id="addressPanel" aria-live="polite" aria-hidden="true" tabindex="-1">
+        <h3>Shipping Address</h3>
+        <form id="addressForm">
+            <label for="name">Name</label>
+            <input type="text" id="name" required />
+
+            <label for="address">Address</label>
+            <textarea id="address" rows="3" required></textarea>
+
+            <label for="pincode">Pincode</label>
+            <input type="number" id="pincode" required />
+
+            <label for="mobile">Mobile Number</label>
+            <input type="tel" id="mobile" required />
+
+            <button type="submit" class="btn" style="margin-top: 2rem;">
+                Continue to Payment
+            </button>
+        </form>
+    </section>
+
+    <!-- Payment Panel -->
+    <section class="panel" id="paymentPanel" aria-live="polite" aria-hidden="true" tabindex="-1">
+        <h3>Payment</h3>
+        <p>Scan the QR code below to complete your payment.</p>
+        <img src="https://i.postimg.cc/htZ5TQKQ/11.png"
+             alt="Payment QR code"
+             class="qr-image">
+    </section>
+
+    <script>
+        const buyBtn = document.getElementById('buyBtn');
+        const productContainer = document.querySelector('.product-container');
+        const addressPanel = document.getElementById('addressPanel');
+        const paymentPanel = document.getElementById('paymentPanel');
+        const addressForm = document.getElementById('addressForm');
+
+        buyBtn.addEventListener('click', () => {
+            productContainer.style.display = 'none';
+            addressPanel.classList.add('active');
+            addressPanel.setAttribute('aria-hidden', 'false');
+            addressPanel.focus();
+            buyBtn.setAttribute('aria-expanded', 'true');
+        });
+
+        addressForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            addressPanel.classList.remove('active');
+            addressPanel.setAttribute('aria-hidden', 'true');
+            paymentPanel.classList.add('active');
+            paymentPanel.setAttribute('aria-hidden', 'false');
+            paymentPanel.focus();
+        });
+    </script>
+</body>
+</html>
